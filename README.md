@@ -123,26 +123,32 @@ Detected weather anomalies represent statistical deviations within the selected 
 
 ## Lighthouse Audit
 
-Latest local Lighthouse audit results:
 
-| Category | Score |
-|---|---:|
-| Performance | 100/100 |
-| Accessibility | 100/100 |
-| Best Practices | 100/100 |
-| SEO | 100/100 |
-| Agentic Navigation | 2/2 |
+## Lighthouse Audit
 
-Previous mobile audit:
+Production environment:
+https://gracyehez.github.io/NEXUS/
 
-| Category | Score |
-|---|---:|
-| Performance | 99/100 |
-| Accessibility | 100/100 |
-| Best Practices | 96/100 |
-| SEO | 100/100 |
+Final audit results — December 4, 2026:
 
-The favicon-related console error identified during the initial audit was subsequently resolved.
+| Category | Desktop | Mobile |
+|---|---:|---:|
+| Performance | 100/100 | 100/100 |
+| Accessibility | 100/100 | 100/100 |
+| Best Practices | 100/100 | 100/100 |
+| SEO | 100/100 | 100/100 |
+| Agentic Navigation | 2/2 | 2/2 |
+
+The application achieved maximum Lighthouse scores
+across all four primary audit categories on both
+desktop and mobile devices.
+
+All previously identified favicon-related console
+errors were resolved before the final production audit.
+
+## Live Demo
+
+https://gracyehez.github.io/NEXUS/
 
 ## Accessibility
 
