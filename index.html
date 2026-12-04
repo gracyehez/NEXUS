@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Interactive data analytics, anomaly detection and business intelligence dashboard.">
+  <meta name="theme-color" content="#0b1220">
+
+  <title>NEXUS — Intelligence Dashboard</title>
+
+  <link rel="stylesheet" href="CSS/styles.css">
+  <script type="module" src="JS/main.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="index.html">
+        <span class="brand-symbol" aria-hidden="true">N</span>
+        <span>NEXUS<span class="brand-accent">.</span></span>
+      </a>
+
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button type="button" class="nav-item active"
+          data-view="overview" aria-pressed="true">
+          <span aria-hidden="true">▦</span>
+          Overview
+        </button>
+
+        <button type="button" class="nav-item"
+          data-view="analytics" aria-pressed="false">
+          <span aria-hidden="true">◈</span>
+          Analytics
+        </button>
+
+        <button type="button" class="nav-item"
+          data-view="records" aria-pressed="false">
+          <span aria-hidden="true">▤</span>
+          Data records
+        </button>
+
+        <button type="button" class="nav-item"
+          data-view="anomalies" aria-pressed="false">
+          <span aria-hidden="true">△</span>
+          Anomalies
+        </button>
+
+        <button type="button" class="nav-item"
+          data-view="reports" aria-pressed="false">
+          <span aria-hidden="true">▧</span>
+          Reports
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <button type="button" id="theme-toggle" class="nav-item"
+          aria-pressed="false">
+          <span aria-hidden="true">◐</span>
+          Toggle theme
+        </button>
+
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span id="system-status">System ready</span>
+        </div>
+
+        <small>NEXUS Intelligence v1.0</small>
+      </div>
+
+    </aside>
+
+    <main class="main-content" id="main-content">
+
+      <header class="topbar">
+
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle"
+            class="icon-button"
+            aria-label="Toggle navigation"
+            aria-controls="sidebar"
+            aria-expanded="false">
+            ☰
+          </button>
+
+          <span class="breadcrumb">
+            Workspace / <strong id="current-view">Overview</strong>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <span id="current-date"></span>
+
+          <button type="button" id="refresh-data"
+            class="button button-secondary">
+            Refresh data
+          </button>
+        </div>
+
+      </header>
+
+      <div class="dashboard-content">
+
+        <section class="dashboard-view" id="view-overview">
+
+          <header class="page-heading">
+
+            <div>
+              <p class="eyebrow">DATA INTELLIGENCE PLATFORM</p>
+              <h1>Intelligence overview</h1>
+              <p class="page-description">
+                Transform raw data into actionable insights.
+              </p>
+            </div>
+
+            <div class="heading-actions">
+              <button type="button" id="load-sample"
+                class="button button-secondary">
+                Load sample
+              </button>
+
+
+<button
+  type="button"
+  class="button button-secondary"
+  id="load-api">
+  Load live API data
+</button>
+
+
+              <button type="button" id="import-data"
+                class="button button-primary">
+                Import dataset
+              </button>
+
+              <input type="file" id="file-input"
+                accept=".csv,.json" hidden>
+            </div>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+          </header>
+
+          <div class="dataset-info">
+            <span class="status-dot"></span>
+            <span id="dataset-name">No dataset loaded</span>
+            <span id="last-update"></span>
+          </div>
+
+          <section class="metrics-grid" aria-label="Key performance indicators">
+
+            <article class="metric-card">
+              <div class="metric-header">
+                <h2>Total records</h2>
+                <span class="metric-icon" aria-hidden="true">▤</span>
+              </div>
+
+              <strong class="metric-value" id="total-records">0</strong>
+              <p class="metric-description">Records in current dataset</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-header">
+                <h2>Total value</h2>
+                <span class="metric-icon" aria-hidden="true">◇</span>
+              </div>
+
+              <strong class="metric-value" id="total-value">0</strong>
+              <p class="metric-description">Combined record values</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-header">
+                <h2>Average value</h2>
+                <span class="metric-icon" aria-hidden="true">≈</span>
+              </div>
+
+              <strong class="metric-value" id="average-value">0</strong>
+              <p class="metric-description">Mean value per record</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-header">
+                <h2>Anomalies</h2>
+                <span class="metric-icon warning" aria-hidden="true">△</span>
+              </div>
+
+              <strong class="metric-value" id="anomaly-count">0</strong>
+              <p class="metric-description">Statistical deviations detected</p>
+            </article>
+
+          </section>
+
+          <section class="charts-grid" aria-label="Data visualizations">
+
+            <article class="panel chart-panel">
+
+              <header class="panel-header">
+                <div>
+                  <h2>Data activity</h2>
+                  <p>Value distribution over time</p>
+                </div>
+
+                <label class="filter-control">
+                  <span>Period</span>
+                  <select id="period-filter">
+                    <option value="all">All time</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                  </select>
+                </label>
+              </header>
+
+              <div class="chart-container">
+                <canvas id="activity-chart"
+                  role="img"
+                  aria-label="Data activity line chart">
+                  Data activity visualization.
+                </canvas>
+              </div>
+
+            </article>
+
+            <article class="panel chart-panel">
+
+              <header class="panel-header">
+                <div>
+                  <h2>Distribution</h2>
+                  <p>Records by category</p>
+                </div>
+              </header>
+
+              <div class="chart-container">
+                <canvas id="distribution-chart"
+                  role="img"
+                  aria-label="Category distribution chart">
+                  Category distribution visualization.
+                </canvas>
+              </div>
+
+              <div id="chart-legend" class="chart-legend"></div>
+
+            </article>
+
+          </section>
+
+          <section class="panel records-panel">
+
+            <header class="panel-header">
+              <div>
+                <h2>Recent records</h2>
+                <p>Latest entries in the active dataset</p>
+              </div>
+
+              <button type="button" class="button button-secondary"
+                data-view="records">
+                View all records
+              </button>
+            </header>
+
+            <div class="table-wrapper">
+              <table>
+                <caption class="sr-only">Recent dataset records</caption>
+
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="recent-records">
+                  <tr>
+                    <td colspan="5" class="empty-state">
+                      Import a dataset to begin.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </section>
+
+        </section>
+
+        <section class="dashboard-view" id="view-analytics" hidden>
+
+          <header class="page-heading">
+            <div>
+              <p class="eyebrow">STATISTICAL ANALYSIS</p>
+              <h1>Analytics</h1>
+              <p class="page-description">
+                Explore statistical indicators and data patterns.
+              </p>
+            </div>
+          </header>
+
+          <div class="metrics-grid">
+
+            <article class="metric-card">
+              <h2>Median</h2>
+              <strong class="metric-value" id="stat-median">0</strong>
+            </article>
+
+            <article class="metric-card">
+              <h2>Standard deviation</h2>
+              <strong class="metric-value" id="stat-deviation">0</strong>
+            </article>
+
+            <article class="metric-card">
+              <h2>Minimum</h2>
+              <strong class="metric-value" id="stat-minimum">0</strong>
+            </article>
+
+            <article class="metric-card">
+              <h2>Maximum</h2>
+              <strong class="metric-value" id="stat-maximum">0</strong>
+            </article>
+
+          </div>
+
+          <article class="panel">
+            <h2>Category analysis</h2>
+            <div id="category-analysis" class="analysis-results">
+              No data available.
+            </div>
+          </article>
+
+        </section>
+
+        <section class="dashboard-view" id="view-records" hidden>
+
+          <header class="page-heading">
+            <div>
+              <p class="eyebrow">DATA MANAGEMENT</p>
+              <h1>Data records</h1>
+              <p class="page-description">
+                Search, filter and organize your dataset.
+              </p>
+            </div>
+          </header>
+
+          <section class="panel">
+
+            <div class="table-controls">
+
+              <label class="filter-control">
+                <span>Search records</span>
+                <input type="search" id="search-records"
+                  placeholder="Search by ID or category">
+              </label>
+
+              <label class="filter-control">
+                <span>Category</span>
+                <select id="category-filter">
+                  <option value="all">All categories</option>
+                </select>
+              </label>
+
+              <label class="filter-control">
+                <span>Status</span>
+                <select id="status-filter">
+                  <option value="all">All statuses</option>
+                  <option value="normal">Normal</option>
+                  <option value="anomaly">Anomaly</option>
+                </select>
+              </label>
+
+              <label class="filter-control">
+                <span>Sort by</span>
+                <select id="sort-records">
+                  <option value="date-desc">Newest first</option>
+                  <option value="date-asc">Oldest first</option>
+                  <option value="value-desc">Highest value</option>
+                  <option value="value-asc">Lowest value</option>
+                </select>
+              </label>
+
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <caption class="sr-only">Filtered dataset records</caption>
+
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="all-records">
+                  <tr>
+                    <td colspan="5" class="empty-state">
+                      No records available.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pagination">
+              <button type="button" id="previous-page"
+                class="button button-secondary" disabled>
+                Previous
+              </button>
+
+              <span id="page-info">Page 1 of 1</span>
+
+              <button type="button" id="next-page"
+                class="button button-secondary" disabled>
+                Next
+              </button>
+            </div>
+
+          </section>
+
+        </section>
+
+        <section class="dashboard-view" id="view-anomalies" hidden>
+
+          <header class="page-heading">
+            <div>
+              <p class="eyebrow">PATTERN DETECTION</p>
+              <h1>Anomalies</h1>
+              <p class="page-description">
+                Identify unusual values and statistical deviations.
+              </p>
+            </div>
+          </header>
+
+          <article class="panel">
+
+            <header class="panel-header">
+              <div>
+                <h2>Detection settings</h2>
+                <p>Configure the statistical detection threshold.</p>
+              </div>
+            </header>
+
+            <label class="filter-control">
+              <span>Z-score threshold</span>
+              <input type="number" id="anomaly-threshold"
+                min="1" max="5" step="0.5" value="2">
+            </label>
+
+            <button type="button" id="run-detection"
+              class="button button-primary">
+              Run detection
+            </button>
+
+          </article>
+
+          <article class="panel">
+
+            <h2>Detected anomalies</h2>
+
+            <div class="table-wrapper">
+              <table>
+                <caption class="sr-only">Detected statistical anomalies</caption>
+
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Z-score</th>
+                  </tr>
+                </thead>
+
+                <tbody id="anomaly-records">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      No anomalies detected.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </article>
+
+        </section>
+
+        <section class="dashboard-view" id="view-reports" hidden>
+
+          <header class="page-heading">
+            <div>
+              <p class="eyebrow">DATA EXPORT</p>
+              <h1>Reports</h1>
+              <p class="page-description">
+                Generate and export structured data reports.
+              </p>
+            </div>
+          </header>
+
+          <article class="panel">
+
+            <h2>Export dataset</h2>
+
+            <p>
+              Download the current dataset for external analysis.
+            </p>
+
+            <div class="heading-actions">
+              <button type="button" id="export-csv"
+                class="button button-primary">
+                Export CSV
+              </button>
+
+              <button type="button" id="export-json"
+                class="button button-secondary">
+                Export JSON
+              </button>
+            </div>
+
+          </article>
+
+          <article class="panel">
+
+            <h2>Analysis summary</h2>
+
+            <div id="report-summary">
+              Load a dataset to generate a report.
+            </div>
+
+          </article>
+
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>NEXUS Intelligence Dashboard</span>
+          <span>© <span id="year">2026</span> — Portfolio Project</span>
+        </footer>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="notification"
+    class="notification"
+    role="status"
+    aria-live="polite">
+  </div>
+
+</body>
+</html>
